@@ -49,6 +49,7 @@ $ok = $komunikaty[$_GET['ok'] ?? ''] ?? '';
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Panel Szprychy</title>
+  <script src="admin.js" defer></script>
   <link rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
     integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
@@ -89,7 +90,7 @@ $ok = $komunikaty[$_GET['ok'] ?? ''] ?? '';
               <td><?= htmlspecialchars($usluga['nazwa']) ?></td>
               <td class="text-end"><?= (int) $usluga['cena'] ?> zł</td>
               <td class="text-end">
-                <a class="btn btn-sm btn-outline-primary" href="edytuj.php?id=<?= (int) $usluga['id'] ?>">Edytuj</a>
+                <a class="btn btn-sm btn-outline-primary me-1" href="edytuj.php?id=<?= (int) $usluga['id'] ?>">Edytuj</a>
                 <form method="post" class="d-inline">
                   <?= csrf_pole() ?>
                   <input type="hidden" name="akcja" value="usun">
