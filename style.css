@@ -67,3 +67,31 @@ address { font-style: normal; }
 @media (max-width: 600px) {
   .site-header { flex-direction: column; gap: 8px; }
 }
+
+/* --- Lab 2: menu na telefonie --- */
+.menu-toggle {
+  display: none;
+  padding: 6px 14px;
+  border: 2px solid #4426FF;
+  border-radius: 6px;
+  background: #fff;
+  color: #4426FF;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .menu-toggle { display: block; }
+  .menu { display: none; flex-direction: column; align-items: center; }
+  .menu.menu--open { display: flex; }
+}
+
+/* --- Lab 2: logo SVG --- */
+.logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+.logo svg { display: block; }
+.greeting { font-weight: 600; }
+
+/* --- Lab 2: wykres popularności --- */
+.chart { width: 100%; max-width: 500px; height: auto; }
+.chart text { font-size: 14px; fill: #1d1d2c; }
+.chart rect { fill: #4426FF; }
