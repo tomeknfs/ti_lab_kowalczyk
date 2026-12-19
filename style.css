@@ -50,3 +50,16 @@ h1 { margin-top: 8px; }
 }
 .card__price { font-weight: 700; color: #4426FF; }
 
+/* --- Cennik --- */
+.price-table { width: 100%; max-width: 500px; border-collapse: collapse; }
+.price-table th,
+.price-table td { padding: 8px 12px; border-bottom: 1px solid #ddd; text-align: left; }
+.price-table thead th { background: #EEF; }
+.num { text-align: right; }
+.price-table th.num { text-align: right; }
+
+/* --- Stopka --- */
+footer { padding: 24px; background: #1d1d2c; color: #fff; }
+footer a { color: #b9adff; }
+address { font-style: normal; }
+
