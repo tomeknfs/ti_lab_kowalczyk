@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cennik w React - Szprycha</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <main>
+    <h1>Cennik w React</h1>
+    <p>Ten sam api.php, inny front. <a href="index.php">Wróć na stronę</a></p>
+    <div id="root"></div>
+  </main>
+  <script>
+    // React bez JSX i bez Babela: React.createElement zamiast <tr>…</tr>
+    const e = React.createElement;
+
+    function Cennik() {
+      const [uslugi, setUslugi] = React.useState([]);
+      const [blad, setBlad] = React.useState('');
+
+      React.useEffect(function () {
+        fetch('api.php')
+          .then(function (o) {
+            if (!o.ok) throw new Error('HTTP ' + o.status);
+            return o.json();
+          })
+          .then(setUslugi)
+          .catch(function () { setBlad('Nie udało się wczytać cennika.'); });
+      }, []);
+
+      if (blad) return e('p', { role: 'status' }, blad);
+
+      return e('table', { className: 'price-table' },
+        e('thead', null,
+          e('tr', null, e('th', null, 'Usługa'), e('th', { className: 'num' }, 'Cena'))),
+        e('tbody', null, uslugi.map(function (u) {
+          // React sam zamienia tekst na bezpieczny - XSS nie przejdzie
+          return e('tr', { key: u.id },
+            e('td', null, u.nazwa),
+            e('td', { className: 'num' }, u.cena + ' zł'));
+        })));
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(e(Cennik));
+  </script>
+</body>
+</html>
