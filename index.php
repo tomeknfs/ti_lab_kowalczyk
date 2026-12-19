@@ -64,11 +64,16 @@ $cennik = $pdo->query('SELECT nazwa, cena, popularnosc FROM uslugi ORDER BY cena
 
     <section id="cennik">
       <h2>Cennik</h2>
+      <div class="filter">
+        <label for="max">Pokaż usługi do ceny (zł):</label>
+        <input id="max" type="number" min="0" inputmode="numeric" placeholder="np. 100">
+      </div>
+      <p id="status" role="status"></p>
       <table class="price-table">
         <thead>
           <tr><th>Usługa</th><th class="num">Cena</th></tr>
         </thead>
-        <tbody>
+        <tbody id="lista">
 <?php foreach ($cennik as $usluga): ?>
           <tr>
             <td><?= htmlspecialchars($usluga['nazwa']) ?></td>
@@ -80,7 +85,7 @@ $cennik = $pdo->query('SELECT nazwa, cena, popularnosc FROM uslugi ORDER BY cena
 
       <h3>Popularność usług</h3>
 <?php $najwieksza = max([1, ...array_column($cennik, 'popularnosc')]); ?>
-      <svg class="chart" viewBox="0 0 500 <?= count($cennik) * 40 ?>" role="img" aria-label="Wykres popularności usług">
+      <svg id="wykres" class="chart" viewBox="0 0 500 <?= count($cennik) * 40 ?>" role="img" aria-label="Wykres popularności usług">
 <?php foreach ($cennik as $i => $usluga): ?>
         <text x="0" y="<?= $i * 40 + 19 ?>"><?= htmlspecialchars($usluga['nazwa']) ?></text>
         <rect x="180" y="<?= $i * 40 ?>" width="<?= round($usluga['popularnosc'] / $najwieksza * 260) ?>" height="28"/>
