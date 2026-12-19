@@ -1,0 +1,52 @@
+/* style.css - Pracownia Rowerowa Szprycha */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: #1d1d2c;
+  background: #fafafe;
+}
+
+main { max-width: 1000px; margin: 0 auto; padding: 24px 16px; }
+h1 { margin-top: 8px; }
+.lead { font-size: 1.15rem; color: #444; }
+
+/* --- Nagłówek i nawigacja --- */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+}
+.logo { margin: 0; font-weight: 700; font-size: 1.3rem; color: #4426FF; }
+.menu { display: flex; gap: 16px; }
+.menu a { color: #4426FF; text-decoration: none; font-weight: 600; }
+.menu a:hover { color: #1d1d2c; }
+
+/* --- Karty usług --- */
+.cards { display: flex; flex-wrap: wrap; gap: 24px; }
+.card {
+  flex: 1 1 260px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  background: #fff;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12); }
+.card--highlight { border-color: #4426FF; background: #EEF; }
+.card__badge {
+  display: inline-block;
+  margin: 0;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  color: #fff;
+  background: #4426FF;
+}
+.card__price { font-weight: 700; color: #4426FF; }
+
