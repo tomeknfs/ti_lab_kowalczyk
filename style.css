@@ -63,3 +63,7 @@ footer { padding: 24px; background: #1d1d2c; color: #fff; }
 footer a { color: #b9adff; }
 address { font-style: normal; }
 
+/* --- Bonus: menu w kolumnie na wąskim ekranie --- */
+@media (max-width: 600px) {
+  .site-header { flex-direction: column; gap: 8px; }
+}
