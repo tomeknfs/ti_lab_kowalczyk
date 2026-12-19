@@ -3,12 +3,8 @@ $firma = 'Szprycha';
 $rok = date('Y');
 $imie = $_GET['imie'] ?? 'Gościu';
 
-$cennik = [
-    ['nazwa' => 'Przegląd',         'cena' => 120, 'popularnosc' => 45],
-    ['nazwa' => 'Wymiana dętki',    'cena' => 40,  'popularnosc' => 30],
-    ['nazwa' => 'Centrowanie koła', 'cena' => 60,  'popularnosc' => 15],
-    ['nazwa' => 'Serwis pełny',     'cena' => 350, 'popularnosc' => 10],
-];
+require 'baza.php';
+$cennik = $pdo->query('SELECT nazwa, cena, popularnosc FROM uslugi ORDER BY cena')->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="pl">
@@ -83,7 +79,7 @@ $cennik = [
       </table>
 
       <h3>Popularność usług</h3>
-<?php $najwieksza = max(array_column($cennik, 'popularnosc')); ?>
+<?php $najwieksza = max([1, ...array_column($cennik, 'popularnosc')]); ?>
       <svg class="chart" viewBox="0 0 500 <?= count($cennik) * 40 ?>" role="img" aria-label="Wykres popularności usług">
 <?php foreach ($cennik as $i => $usluga): ?>
         <text x="0" y="<?= $i * 40 + 19 ?>"><?= htmlspecialchars($usluga['nazwa']) ?></text>
